@@ -50,6 +50,13 @@ export const about = {
 
 export const projects = [
   {
+    title: 'MissingWhisper',
+    tag: 'HackIndia 2026 · Team TechBound',
+    subtitle: 'Real-time Indian Sign Language platform — bidirectional ISL ⇄ speech translation with WebRTC calls, MediaPipe sign detection, 3D sign avatar & captioned group rooms',
+    href: 'https://github.com/HackIndiaXYZ/hackindia-ai-cybertech-hackathon-2026-techbound',
+    thumb: '/images/project-8.png',
+  },
+  {
     title: 'KaushalPath',
     tag: 'SIH 2026 · PSID 26241',
     subtitle: 'AI career counselling with family decision-support for vocational education — explainable recommendations, Hindi/English Family Room, FastAPI + React PWA',
