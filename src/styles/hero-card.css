@@ -1,46 +1,77 @@
-/* The caption has its own row. Both source portraits fit the same image box. */
+/* Keep the hit area and caption still while the scene moves inside the mount. */
 .hero .portrait-card {
-  width: min(100%, 24vw, 46svh, 350px);
+  width: min(100%, 27vw, 46svh, 350px);
   min-width: 0;
   margin: 0;
-  display: block;
   padding: var(--sp-2);
   border: 1px solid var(--studio-rule);
   border-radius: var(--r-card);
   outline: 0;
-  background: var(--studio-panel);
-  box-shadow: var(--shadow-pop);
+  background: linear-gradient(145deg, var(--studio-panel), var(--studio-ink));
+  box-shadow: 0 4px 0 var(--studio-ink), var(--shadow-pop);
 }
 .portrait-stage {
-  position: relative;
   display: block;
+  position: relative;
   width: 100%;
   aspect-ratio: 985 / 1320;
-  background-position: center;
-  background-size: cover;
-  border-radius: var(--sp-3);
-  isolation: isolate;
   overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  border-radius: var(--sp-3);
+  background: radial-gradient(ellipse at 55% 32%, var(--studio-plum), var(--studio-ink) 82%);
+}
+.portrait-stage:focus-visible {
+  outline: 2px solid var(--studio-gold);
+  outline-offset: 2px;
+}
+.portrait-stage::before {
+  content: "";
+  position: absolute;
+  inset: 6% 3% 0;
+  border: 1px solid var(--studio-rule);
+  border-radius: inherit;
+  background: center / cover var(--portrait-backdrop);
+  transform-origin: bottom center;
+  transform: perspective(650px) rotateX(var(--back-tilt, 0deg));
+  transition: transform .52s var(--ease-out), filter .4s ease;
+  filter: brightness(var(--back-light, 1));
 }
 .portrait-image {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: auto 3% 0;
+  width: 94%;
+  height: 94%;
   object-fit: contain;
   object-position: center bottom;
-  border-radius: inherit;
-  transition: opacity .24s ease;
+  pointer-events: none;
+  opacity: var(--rest-opacity, 1);
+  transition: opacity .24s ease, transform .5s var(--ease-out);
 }
-.portrait-image--alternate { opacity: 0; transform: scaleX(-1); }
+.portrait-image--alternate {
+  opacity: var(--pose-opacity, 0);
+  transform: translateY(var(--pose-rise, 2%)) scaleX(-1);
+  filter: drop-shadow(0 9px 9px rgb(9 4 18 / .55));
+  mask-image: linear-gradient(black 94%, transparent);
+}
 .portrait-caption { display: grid; gap: var(--sp-1); padding: var(--sp-3) var(--sp-2) var(--sp-1); }
 .portrait-caption strong { font-size: clamp(.87rem, 1.35vw, 1.12rem); line-height: 1.2; }
 .portrait-caption span { font: .64rem/1.4 var(--font-mono); color: var(--studio-gold); }
-.portrait-stage[aria-pressed=true] .portrait-image:first-child { opacity: 0; }
-.portrait-stage[aria-pressed=true] .portrait-image--alternate { opacity: 1; }
-@media (hover:hover) and (pointer:fine) {
-  .portrait-card:hover .portrait-image:first-child { opacity: 0; }
-  .portrait-card:hover .portrait-image--alternate { opacity: 1; }
+.portrait-stage[aria-pressed=true] {
+  --back-tilt: 48deg;
+  --back-light: .65;
+  --pose-rise: -5%;
+  --pose-opacity: 1;
+  --rest-opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .portrait-card:hover {
+    --back-tilt: 48deg;
+    --back-light: .65;
+    --pose-rise: -5%;
+    --pose-opacity: 1;
+    --rest-opacity: 0;
+  }
 }
 @media (min-width: 700px) and (max-width: 980px) {
   .hero .hero__grid { grid-template-columns: minmax(0,1.25fr) minmax(0,.85fr); }
@@ -56,6 +87,8 @@
   .hero .hero__right { align-self: start; }
   .hero .portrait-card { width: min(100%, 31svh, 205px); }
 }
-@media (prefers-reduced-motion:reduce) {
-  .portrait-image { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .portrait-stage::before, .portrait-image { transition: none; }
+  .portrait-stage::before { transform: none; }
+  .portrait-image--alternate { transform: scaleX(-1); }
 }

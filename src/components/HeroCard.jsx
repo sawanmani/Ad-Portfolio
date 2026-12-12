@@ -7,7 +7,7 @@ export default function HeroCard() {
     <figure className="hero-card portrait-card">
       <button type="button" className="portrait-stage" aria-pressed={active}
         aria-label={heroImage.poseLabel} onClick={() => setActive(value => !value)}
-        style={{ backgroundImage: `url("${heroImage.cardBg}")` }}>
+        style={{ '--portrait-backdrop': `url("${heroImage.cardBg}")` }}>
         <img className="portrait-image" src={heroImage.cutout} alt={heroImage.alt}
           width="985" height="1320" decoding="async" fetchpriority="high" />
         <img className="portrait-image portrait-image--alternate" src={heroImage.cutoutHover}
