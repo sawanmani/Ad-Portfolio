@@ -10,6 +10,9 @@ import './styles/hero-card.css';
 import './styles/motion.css';
 import './styles/zip-intro.css';
 import './styles/responsive.css';
+import './styles/studio.css';
+import './styles/scroll-depth.css';
+import './styles/panel-stage.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

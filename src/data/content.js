@@ -7,22 +7,49 @@ export const profile = {
   role: 'Software Engineer · Web · AI/ML · QA',
   status: 'Now building · Open to opportunities',
   headline: {
-    line1: 'Building things',
-    accent: 'people use.', // italic serif yellow accent word
+    line1: 'Adarsh Mani',
+    accent: 'Tripathi.',
   },
   intro:
-    'CSE undergraduate blending frontend engineering, applied AI/ML and quality-focused development — I build responsive, scalable web apps and thoughtful, data-driven experiences.',
+    'I build accessible web interfaces and applied AI tools. My work spans sign-language communication, community search and a hackathon team called TechBound.',
   badge: 'PORTFOLIO / 2026',
   primaryCta: { label: 'Hire me', href: '#contact' },
-  secondaryCta: { label: 'Watch my work', href: '#projects' },
+  secondaryCta: { label: 'Explore live sites', href: '#websites' },
 };
 
 export const nav = [
+  { label: 'Live sites', href: '#websites' },
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
+
+export const liveShowcase = {
+  title: 'Working', accent: 'websites.', visit: 'Visit website', previous: 'Previous website',
+  next: 'Next website', chooser: 'Choose a website',
+  hint: 'Swipe the preview to browse. Swiping to TechBound opens its website.',
+  sites: [
+    {
+      name: 'TechBound', field: 'Team portfolio',
+      summary: 'The archive I built for our hackathon team. Meet the builders, explore our projects and browse our competition record.',
+      url: 'https://techboundapp.xyz/', image: '/images/live-techbound.webp', openOnSwipe: true,
+      alt: 'TechBound Club Records homepage with the Hack-e-Awadh award card against a city skyline.'
+    },
+    {
+      name: 'MissingWhisper', field: 'Accessible communication',
+      summary: 'A conversation across Indian Sign Language and speech, with real-time signing and captions.',
+      url: 'https://missingwhisper.vercel.app/', image: '/images/live-missingwhisper.webp',
+      alt: 'MissingWhisper homepage with its accessibility controls and sign language introduction.'
+    },
+    {
+      name: 'ReceiptSnap', field: 'Freelancer tools',
+      summary: 'A receipt scanner for Indian freelancers. Capture an expense, identify UPI payments and keep records together for tax time.',
+      url: 'https://recieptsnap-frontend.vercel.app/', image: '/images/live-receiptsnap.webp',
+      alt: 'ReceiptSnap homepage introducing smart receipt scanning for freelancers.'
+    }
+  ]
+};
 
 export const socials = {
   email: 'mailto:adarshmtripathi@zohomail.in',
@@ -31,10 +58,11 @@ export const socials = {
 };
 
 export const heroImage = {
-  cutout: '/images/hero-cutout.png',
-  cutoutHover: '/images/hero-cutout-hover.png',
-  cardBg: '/images/hero-card-bg.png',
+  cutout: '/images/hero-cutout.webp',
+  cutoutHover: '/images/hero-cutout-hover.webp',
+  cardBg: '/images/hero-card-bg.webp',
   alt: 'Portrait of Adarsh Mani Tripathi',
+  poseLabel: 'Toggle portrait pose',
   captionName: 'Adarsh Mani Tripathi',
   captionRole: 'Software Engineer · Web · AI/ML · QA',
 };
@@ -54,56 +82,65 @@ export const projects = [
     tag: 'HackIndia 2026 · Team TechBound',
     subtitle: 'Real-time Indian Sign Language platform — bidirectional ISL ⇄ speech translation with WebRTC calls, MediaPipe sign detection, 3D sign avatar & captioned group rooms',
     href: 'https://github.com/HackIndiaXYZ/hackindia-ai-cybertech-hackathon-2026-techbound',
-    thumb: '/images/project-8.png',
+    thumb: '/images/project-8.webp',
+    stack: ['React', 'TypeScript', 'WebRTC', 'MediaPipe', 'PyTorch'],
+    badge: 'Latest build',
   },
   {
     title: 'KaushalPath',
     tag: 'SIH 2026 · PSID 26241',
     subtitle: 'AI career counselling with family decision-support for vocational education — explainable recommendations, Hindi/English Family Room, FastAPI + React PWA',
     href: 'https://github.com/sawanmani/kaushalpath',
-    thumb: '/images/project-7.png',
+    thumb: '/images/project-7.webp',
+    stack: ['React', 'FastAPI', 'Vertex AI'],
   },
   {
     title: 'Commudle Sense',
     tag: 'Hack-E-Awadh · Runner-Up',
     subtitle: 'Community-sensing platform — Lucknow AI Labs hackathon build (Python)',
     href: 'https://github.com/sawanmani/Commudle-Sense',
-    thumb: '/images/project-1.png',
+    thumb: '/images/project-1.webp',
+    stack: ['Python', 'Data Sensing'],
   },
   {
     title: 'VoiceTrace',
-    tag: 'SIH · 1st Rank',
+    tag: 'SIH 2026 · Internal Winner',
     subtitle: 'Voice-first application — Smart India Hackathon internal winner (PSID 26104)',
     href: 'https://github.com/sawanmani/VoiceTrace',
-    thumb: '/images/project-2.png',
+    thumb: '/images/project-2.webp',
+    stack: ['Python', 'Speech AI'],
   },
   {
     title: 'J.U.N.I.O.R',
     tag: 'AI Assistant',
     subtitle: 'Jarvis-style helper — Google search + YouTube Music API in live on-page widgets',
     href: 'https://github.com/sawanmani/Junior-AI-Assistant',
-    thumb: '/images/project-3.png',
+    thumb: '/images/project-3.webp',
+    stack: ['JavaScript', 'Google API'],
   },
   {
     title: "Sawan's Buddy",
     tag: 'Telegram AI Bot',
     subtitle: 'Qwen3 (via OpenRouter) answers with Supabase conversation memory, hosted on Render',
     href: 'https://github.com/sawanmani/myBuddy',
-    thumb: '/images/project-4.png',
+    thumb: '/images/project-4.webp',
+    stack: ['Qwen3', 'Supabase', 'Render'],
   },
   {
     title: 'ReceiptSnap',
     tag: 'AI Expense Tracker',
     subtitle: 'Smart receipt scanning — AI extracts UPI payments & merchants, auto-categorizes expenses, exports tax-ready reports for Indian freelancers',
     href: 'https://github.com/sawanmani/recieptsnap-frontend',
-    thumb: '/images/project-5.png',
+    thumb: '/images/project-5.webp',
+    stack: ['TypeScript', 'React', 'Vite'],
   },
   {
     title: 'Gcloud-Labs',
     tag: 'Google Cloud',
     subtitle: 'Hands-on Google Cloud skill-bootcamp lab exercises & scripts',
     href: 'https://github.com/sawanmani/Gcloud-Labs',
-    thumb: '/images/project-6.png',
+    thumb: '/images/project-6.webp',
+    stack: ['Google Cloud', 'CI/CD'],
   },
 ];
 
@@ -235,6 +272,8 @@ export const contact = {
   heading: "Let's build something",
   sub: 'Open to frontend / web-development roles, internships, collaborations and open-source.',
   emailLabel: 'adarshmtripathi@zohomail.in',
+  copyLabel: 'Copy email',
+  copiedLabel: 'Copied',
 };
 
 const GC_PROFILE =

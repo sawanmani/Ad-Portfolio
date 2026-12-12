@@ -10,7 +10,7 @@ export default function Skills() {
   return (
     <section className="section" id="skills" aria-label="Skills">
       <div className="container">
-        <SectionHead eyebrow="Skills" title="Tools I reach for" accent="daily." />
+        <SectionHead index="03" eyebrow="Skills" title="Tools I reach for" accent="daily." />
 
         <div className="skills__grid">
           {skills.categories.map((cat, i) => (

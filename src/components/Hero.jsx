@@ -1,10 +1,9 @@
-import { useRef } from 'react';
+import { Fragment, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { profile } from '../data/content.js';
 import { usePointerParallax } from '../hooks/usePointerParallax.js';
 import HeroCard from './HeroCard.jsx';
 import FeaturedCard from './FeaturedCard.jsx';
-import FloatingBits from './FloatingBits.jsx';
 import MagneticButton from './ui/MagneticButton.jsx';
 import { ArrowUpRight, ArrowDown } from './ui/Icons.jsx';
 
@@ -27,7 +26,6 @@ export default function Hero() {
       <div className="hero__bg" aria-hidden="true" />
       <div className="hero__vignette" aria-hidden="true" />
       <div className="hero__glow" aria-hidden="true" />
-      <FloatingBits />
 
       <div className="container hero__grid">
         <div className="hero__left">
@@ -38,11 +36,15 @@ export default function Hero() {
 
           <h1 className="hero__h1">
             {words.map((w, i) => (
-              <span className="hero__word-wrap" key={i}>
-                <motion.span className="hero__word" {...rise(0.2 + i * 0.08)}>
-                  {w}
-                </motion.span>
-              </span>
+              <Fragment key={i}>
+                <span className="hero__word-wrap">
+                  <motion.span className="hero__word" {...rise(0.2 + i * 0.08)}>
+                    {w}
+                  </motion.span>
+                </span>
+                {/* inline-block word masks need a real space node between them */}
+                {i < words.length - 1 ? ' ' : null}
+              </Fragment>
             ))}
             <motion.span className="accent" {...rise(0.2 + words.length * 0.08)}>
               {profile.headline.accent}

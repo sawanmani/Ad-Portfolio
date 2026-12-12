@@ -1,0 +1,60 @@
+/* The section is a stable track; only the bordered surface moves. */
+main > .section {
+  padding-block: clamp(var(--sp-6), 5svh, var(--sp-8));
+  scroll-margin-top: var(--sp-2);
+}
+main > .section > .container {
+  position: relative;
+  width: min(calc(100% - clamp(24px, 5vw, 90px)), var(--maxw));
+  padding: clamp(var(--sp-5), 4vw, var(--sp-8));
+  border: 1px solid color-mix(in srgb,var(--studio-rule) 76%,transparent);
+  border-radius: clamp(var(--sp-4), 2.2vw, var(--sp-6));
+  background: linear-gradient(135deg,var(--panel-skin,var(--studio-panel)),var(--studio-ink) 82%);
+  box-shadow: 0 3px 0 color-mix(in srgb,var(--studio-rule) 62%,var(--studio-ink)),
+    0 9px 0 var(--studio-ink), 0 10px 0 color-mix(in srgb,var(--studio-rule) 44%,transparent),
+    0 32px 58px -21px var(--studio-ink);
+  transform-origin: 50% min(140px,18vh);
+}
+#websites, #skills, #contact { --panel-skin: color-mix(in srgb,var(--studio-plum) 48%,var(--studio-ink)); }
+main > .section > .container::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  height: 1px;
+  top: 0;
+  left: 8%;
+  right: 16%;
+  background: linear-gradient(90deg,transparent,var(--studio-sand) 30%,transparent);
+}
+/* Let the parent sheet carry the main motion. Controls and text stay legible. */
+.section .section__head, .section .live-heading,
+.section .live-browser, .section .live-story { animation: none; transform: none; opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  main > .section {
+    --panel-lift: 68px;
+    --panel-back: -270px;
+    --panel-angle: 8deg;
+  }
+  .section[data-panel-state="ready"] > .container {
+    transform: perspective(1150px) translate3d(0,var(--panel-lift),var(--panel-back)) rotateX(var(--panel-angle));
+  }
+  .section[data-panel-state="open"] > .container {
+    animation: open-panel .86s var(--ease-out) both;
+  }
+  @keyframes open-panel {
+    0% { transform: perspective(1150px) translate3d(0,var(--panel-lift),var(--panel-back)) rotateX(var(--panel-angle)); }
+    72% { transform: perspective(1150px) translate3d(0,-4px,12px) rotateX(-.45deg); }
+    100% { transform: none; }
+  }
+  .section > .container:focus-within { animation: none; transform: none; }
+}
+@media (max-width: 760px) {
+  main > .section { --panel-lift: 38px; --panel-back: -165px; --panel-angle: 4deg; }
+  main > .section > .container { padding: var(--sp-5) var(--sp-4); }
+  .site-showcase .live-stage { padding: var(--sp-3); }
+  .section .projects__grid { grid-template-columns: minmax(0,1fr); }
+  .section .live-story h3 { font-size: clamp(1.6rem,7vw,2.2rem); }
+}
+@media print {
+  main > .section > .container { animation: none; transform: none; box-shadow: none; }
+}

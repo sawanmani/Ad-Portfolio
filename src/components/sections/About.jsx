@@ -17,7 +17,7 @@ export default function About() {
   return (
     <section className="section" id="about" aria-label="About">
       <div className="container">
-        <SectionHead eyebrow="About" title="A developer who sweats the" accent="details." />
+        <SectionHead index="01" eyebrow="About" title="A developer who sweats the" accent="details." />
         <div className="about__grid">
           <Reveal as="p" className="about__bio">
             {about.bio}

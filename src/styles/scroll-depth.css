@@ -1,0 +1,51 @@
+/* A frame finishes its approach before its centre reaches the reading area. */
+.depth-frame {
+  --frame-z: -280px;
+  --frame-y: 48px;
+  --frame-x: 0px;
+  --frame-tilt: 6deg;
+  transform-origin: 50% 65%;
+}
+.section__head, .live-heading { --frame-z: -95px; --frame-y: 24px; --frame-tilt: 1deg; }
+.live-browser, .pspot-cell { --frame-z: -365px; --frame-x: -22px; }
+.live-story { --frame-x: 24px; --frame-z: -165px; }
+.projects__grid > :nth-child(3n+1), .skills__grid > :nth-child(odd) { --frame-x: -20px; }
+.projects__grid > :nth-child(3n), .skills__grid > :nth-child(even) { --frame-x: 20px; }
+.timeline__item { --frame-x: -13px; --frame-z: -110px; --frame-y: 24px; }
+.flip-cell { --frame-z: -165px; --frame-tilt: 3deg; }
+@keyframes frame-arrival {
+  0% {
+    transform: perspective(950px) translate3d(var(--frame-x),var(--frame-y),var(--frame-z)) rotateX(var(--frame-tilt));
+    opacity: .56;
+  }
+  80% { transform: perspective(950px) translate3d(0,-2px,6px) rotateX(0deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .depth-frame {
+      animation: frame-arrival 1s linear both;
+      animation-timeline: view(block);
+      animation-range: cover var(--frame-offset,0%) cover 35%;
+    }
+    .hero__bg {
+      animation: hero-distance 1s linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 100vh;
+    }
+    @keyframes hero-distance {
+      from { transform: translateY(0) scale(1.01); }
+      to { transform: translateY(12%) scale(1.10); }
+    }
+  }
+  /* Short timed reveals for browsers without view timelines. */
+  .depth-enter { animation: frame-arrival .65s var(--ease-out) both; }
+  .depth-frame:focus-within { animation: none; transform: none; opacity: 1; }
+}
+@media (max-width: 760px) {
+  .section .depth-frame { --frame-z: -105px; --frame-y: 24px; --frame-x: 0px; --frame-tilt: 2deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .depth-frame, .hero__bg { animation: none; transform: none; opacity: 1; }
+}
+@media print { .depth-frame { animation: none; transform: none; opacity: 1; } }

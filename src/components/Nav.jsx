@@ -92,6 +92,7 @@ export default function Nav() {
               className={`nav__link${
                 active === l.href.slice(1) ? ' is-active' : ''
               }`}
+              aria-current={active === l.href.slice(1) ? 'true' : undefined}
               onClick={() => setOpen(false)}
             >
               {active === l.href.slice(1) && (

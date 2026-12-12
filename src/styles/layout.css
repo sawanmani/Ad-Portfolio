@@ -13,8 +13,9 @@
 
 /* ---------- HERO ---------- */
 .hero {
-  /* shared so the card can align to the headline's first line */
-  --h1-size: clamp(3.5rem, 9vw, 7.5rem);
+  /* Sized so "Building things" stays on ONE line inside .hero__left.
+     cap ≈ available column width ÷ ~7.2em of glyph width. */
+  --h1-size: clamp(2.75rem, 6.9vw, 6.25rem);
   position: relative;
   min-height: 100svh;
   display: grid;
@@ -71,16 +72,19 @@
 
 .hero__grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  /* fixed-width portrait column frees the room the big headline needs */
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 300px);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
 
 .hero__left {
+  position: relative;
+  z-index: 2; /* keeps floating bits behind the copy */
   display: flex;
   flex-direction: column;
   gap: var(--sp-5);
-  max-width: 620px;
+  max-width: 760px;
   /* parallax layer (moves opposite to the card for depth) */
   transform: translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -8px), 0);
   transition: transform 0.2s var(--ease-out);
@@ -103,6 +107,9 @@
   font-weight: 400;
   color: var(--accent);
   letter-spacing: -0.01em;
+  /* italic serif ink hangs below the line box — pad it so the flex gap to
+     the intro paragraph reads as the intended 24px */
+  padding-bottom: 0.08em;
 }
 
 .hero__intro {
@@ -120,14 +127,15 @@
 
 .hero__right {
   position: relative;
+  z-index: 2;
   display: flex;
   justify-content: center;
   align-items: center;
   /* Anchor to the headline: card top starts at the bottom of the "Building"
-     line (one line-height = font-size × 1.05); the hover zoom (scale + rise)
-     carries the portrait up to the top of that line. */
+     line. That line sits one line-height below the h1's top, and the h1 sits
+     one status-pill + gap below the grid top (≈56px). */
   align-self: start;
-  margin-top: calc(var(--h1-size) * 1.05);
+  margin-top: calc(var(--h1-size) * 1.15 + 56px);
   /* parallax layer */
   transform: translate3d(calc(var(--mx, 0) * 16px), calc(var(--my, 0) * 14px), 0);
   transition: transform 0.2s var(--ease-out);
@@ -144,6 +152,24 @@
   flex-direction: column;
   gap: var(--sp-3);
   margin-bottom: var(--sp-7);
+}
+
+/* Eyebrow row: editorial index + label + hairline rule */
+.section__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.section__num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.section__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--glass-border), transparent);
 }
 
 /* About */
@@ -177,6 +203,9 @@
   gap: var(--sp-6);
   position: relative;
   padding-left: 28px; /* space for spine + dots */
+}
+.timeline__body p {
+  max-width: 62ch; /* keep the measure readable on wide screens */
 }
 .timeline__item {
   display: grid;
@@ -254,11 +283,78 @@
 
 /* Contact */
 .contact__box {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--sp-5);
   align-items: flex-start;
-  max-width: 640px;
+  max-width: 860px;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+/* soft violet bloom in the corner — static, no filters */
+.contact__box::after {
+  content: '';
+  position: absolute;
+  right: -18%;
+  bottom: -55%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(109, 40, 217, 0.35), transparent 65%);
+  pointer-events: none;
+}
+.contact__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.contact__mail {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(1.3rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  transition: color 0.25s var(--ease-out);
+}
+.contact__mail svg {
+  flex: none;
+  color: var(--accent);
+  transition: transform 0.3s var(--ease-out);
+}
+.contact__mail:hover {
+  color: var(--accent);
+}
+.contact__mail:hover svg {
+  transform: translate(4px, -4px);
+}
+.contact__sub {
+  position: relative;
+  z-index: 1;
+  color: var(--muted);
+  max-width: 52ch;
+}
+.contact__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.contact__copy {
+  font-size: 0.9rem;
+}
+.contact__copy.is-copied {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .contact__links {
   display: flex;
@@ -268,8 +364,12 @@
 
 /* Footer */
 .footer {
-  padding-block: var(--sp-6);
+  position: relative;
+  padding-top: var(--sp-7);
+  /* room for the outlined wordmark's overhang — avoids a hard crop */
+  padding-bottom: var(--sp-5);
   border-top: 1px solid var(--glass-border);
+  overflow: hidden;
 }
 .footer__inner {
   display: flex;
@@ -277,4 +377,57 @@
   align-items: center;
   gap: var(--sp-4);
   flex-wrap: wrap;
+}
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.footer__mark {
+  font-family: 'Anton', var(--font-sans);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.footer__links {
+  display: flex;
+  gap: 0.5rem;
+}
+.footer__links a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  color: var(--muted);
+  transition: color 0.25s var(--ease-out), background 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+.footer__links a:hover {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.footer__back {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+/* oversized outlined sign-off wordmark */
+.footer__mega {
+  margin-top: var(--sp-6);
+  margin-bottom: 0;
+  font-family: 'Anton', var(--font-sans);
+  font-size: clamp(2.75rem, 12vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(185, 168, 230, 0.2);
+  user-select: none;
 }

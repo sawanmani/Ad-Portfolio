@@ -131,7 +131,8 @@
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.06em;
+  /* > descender depth so the "g" in Building never clips */
+  padding-bottom: 0.1em;
 }
 .hero__word {
   display: inline-block;

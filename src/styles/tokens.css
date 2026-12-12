@@ -45,5 +45,12 @@
 
   /* Layout */
   --maxw: 1200px;
+  --studio-ink: #110e19;
+  --studio-panel: #251c30;
+  --studio-plum: #502c66;
+  --studio-paper: #f1eada;
+  --studio-sand: #d5c6a6;
+  --studio-rule: #796983;
+  --studio-gold: #f2cc78;
   --nav-h: 64px;
 }

@@ -49,7 +49,7 @@ export default function Experience() {
   return (
     <section className="section" id="experience" aria-label="Experience, education and achievements">
       <div className="container">
-        <SectionHead eyebrow="Journey" title="Milestones, wins &" accent="learning." />
+        <SectionHead index="04" eyebrow="Journey" title="Milestones, wins &" accent="learning." />
         <div className="timeline" ref={setNode}>
           <motion.span className="timeline__spine" style={style} aria-hidden="true" />
           {items.map((t, i) => (

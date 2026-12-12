@@ -132,7 +132,7 @@
   top: 50%;
   left: clamp(1rem, 6vw, 5rem);
   transform: translateY(-50%);
-  width: clamp(190px, 24vw, 300px);
+  width: min(31vw, 44svh, 300px);
   height: auto;
   object-fit: contain;
   pointer-events: none;
@@ -203,7 +203,7 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 7;
+  z-index: 9; /* above the slider + character art */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -217,7 +217,11 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted, #b9a8e6);
-  opacity: 0.8;
+  /* pill backdrop keeps the label legible over the character art */
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(18, 5, 43, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 .zipintro__hint-arrow {
   width: 24px;
@@ -587,4 +591,21 @@
 @keyframes burst-out {
   0%   { transform: translate(0, 0) scale(1); opacity: 1; }
   100% { transform: translate(var(--bx, 0), var(--by, 0)) scale(0); opacity: 0; }
+}
+
+/* Narrow screens: shrink the intro copy so it clears the centre zipper
+   column instead of sliding underneath it. */
+@media (max-width: 900px) {
+  .zipintro__text-block {
+    right: clamp(0.75rem, 3vw, 2rem);
+  }
+  .zipintro__text-line1 {
+    font-size: clamp(1.9rem, 5.4vw, 3rem);
+  }
+  .zipintro__text-line2 {
+    font-size: clamp(1.35rem, 4vw, 2.1rem);
+  }
+  .zipintro__strain-text {
+    font-size: clamp(1.3rem, 4vw, 2.1rem);
+  }
 }

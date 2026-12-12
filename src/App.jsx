@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/sections/About.jsx';
@@ -12,12 +12,30 @@ import AuroraBackground from './components/ui/AuroraBackground.jsx';
 import CursorGlow from './components/ui/CursorGlow.jsx';
 import ScrollProgress from './components/ui/ScrollProgress.jsx';
 import ZipIntro from './components/intro/ZipIntro.jsx';
+import './components/liveSites.js';
+import './styles/live-sites.css';
+import { observeDepthFrames } from './utils/observeDepthFrames.js';
+
+function skipIntro() {
+  if (window.location.hash || performance.getEntriesByType('navigation')[0]?.type === 'reload') return true;
+  try { return sessionStorage.getItem('portfolio-intro-seen') === 'yes'; }
+  catch { return false; }
+}
 
 export default function App() {
-  const [introDone, setIntroDone] = useState(false);
+  const [introDone, setIntroDone] = useState(skipIntro);
+  useEffect(observeDepthFrames, []);
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+  }, []);
+  function finishIntro() {
+    try { sessionStorage.setItem('portfolio-intro-seen', 'yes'); } catch {}
+    setIntroDone(true);
+  }
   return (
     <div className="page">
-      {!introDone && <ZipIntro onDone={() => setIntroDone(true)} />}
+      {!introDone && <ZipIntro onDone={finishIntro} />}
       <ScrollProgress />
       <AuroraBackground />
       <CursorGlow />
@@ -29,6 +47,9 @@ export default function App() {
       </header>
       <main id="main">
         <Hero />
+        <section className="section site-showcase" id="websites" aria-labelledby="live-sites-title">
+          <live-sites-showcase class="container"></live-sites-showcase>
+        </section>
         <About />
         <Projects />
         <Skills />

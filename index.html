@@ -3,6 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // On refresh, clear the old section before the browser can restore it.
+      // Fresh deep links and back/forward navigation keep their normal targets.
+      if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+        const previousRestoration = history.scrollRestoration;
+        history.scrollRestoration = 'manual';
+        history.replaceState(history.state, '', location.pathname + location.search);
+        window.addEventListener('pageshow', () => {
+          // Chrome may restore persisted scroll after pageshow returns.
+          // Keep restoration manual through that paint, then release it.
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            requestAnimationFrame(() => { history.scrollRestoration = previousRestoration; });
+          });
+        }, { once: true });
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Adarsh Mani Tripathi — Frontend Developer & UI Designer</title>
     <meta
