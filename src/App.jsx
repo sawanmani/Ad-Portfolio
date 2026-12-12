@@ -17,7 +17,8 @@ import './styles/live-sites.css';
 import { observeDepthFrames } from './utils/observeDepthFrames.js';
 
 function skipIntro() {
-  if (window.location.hash || performance.getEntriesByType('navigation')[0]?.type === 'reload') return true;
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') return false;
+  if (window.location.hash) return true;
   try { return sessionStorage.getItem('portfolio-intro-seen') === 'yes'; }
   catch { return false; }
 }

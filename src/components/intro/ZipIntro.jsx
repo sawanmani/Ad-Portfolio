@@ -8,6 +8,7 @@ import {
   useMotionTemplate,
   useReducedMotion,
 } from 'motion/react';
+import ZipCharacter from './ZipCharacter.jsx';
 import ZipTeeth from './ZipTeeth.jsx';
 import ZipProgress from './ZipProgress.jsx';
 import ZipBurst from './ZipBurst.jsx';
@@ -81,7 +82,6 @@ export default function ZipIntro({ onDone }) {
       if (v >= 0.995 && !doneRef.current) {
         doneRef.current = true;
         tada();
-        setStraining(false);
         setRevealing(true);
         setFlashing(true);
         setBursting(true);
@@ -144,6 +144,7 @@ export default function ZipIntro({ onDone }) {
   if (reduced) {
     return (
       <div className="zipintro zipintro--static">
+        <ZipCharacter />
         <button autoFocus className="btn btn--primary" onClick={onDone}>
           Enter portfolio
         </button>
@@ -216,14 +217,14 @@ export default function ZipIntro({ onDone }) {
       {/* Slider + character */}
       <motion.div className="zip-pull" style={{ top: sliderTop }}
         onPointerDown={onDown} onPointerMove={onMove}
-        onPointerUp={onUp} onPointerCancel={onUp}
+        onPointerUp={onUp} onPointerCancel={() => { drag.current = null; setStraining(false); }}
         role="button" tabIndex={0}
         aria-label="Unzip — drag down or press Enter"
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(); } }}
       >
         <ZipProgress progress={p} />
         <div className="zip-slider" aria-hidden="true" />
-        <span className="zip-tab" aria-hidden="true"><i />AMT</span>
+        <ZipCharacter straining={straining} />
       </motion.div>
 
       <button className="zipintro__skip" onClick={onDone}>
