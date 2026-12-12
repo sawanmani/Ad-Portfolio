@@ -23,11 +23,8 @@
 .zipintro__panel {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgba(139, 92, 246, 0.22), transparent 55%),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 3px, transparent 3px 7px),
-    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.06) 0 3px, transparent 3px 7px),
-    linear-gradient(160deg, #2a0a55 0%, #1a0740 45%, #12052b 100%);
+  background: linear-gradient(110deg, rgb(17 14 25 / .36), rgb(17 14 25 / .72)),
+    var(--studio-ink) url('/images/studio-folds.webp') center / cover;
   will-change: clip-path;
 }
 .zipintro__panel--l {
@@ -48,89 +45,34 @@
   opacity: 0.5;
 }
 
-/* Base animated gradient text */
-.zipintro__word {
-  position: absolute;
-  top: 45%;
-  transform: translateY(-50%);
-  color: transparent;
-  background: linear-gradient(135deg, #f7c948 0%, #fde68a 20%, #f7c948 40%, #eab308 100%);
-  background-size: 200% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 16px rgba(247, 201, 72, 0.3));
-  white-space: nowrap;
-  pointer-events: none;
-  animation: text-shine 3s linear infinite;
-}
-
-@keyframes text-shine {
-  to { background-position: 200% center; }
-}
-
-/* Right panel: Text block */
+/* The signature occupies the right cover leaf; the seam stays clear on phones. */
 .zipintro__text-block {
   position: absolute;
+  left: 56%;
+  right: 4%;
   top: 50%;
-  right: clamp(1rem, 6vw, 5rem);
   transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  pointer-events: none;
+  display: grid;
+  line-height: .95;
 }
-
 .zipintro__text-line1 {
-  font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
-  font-size: clamp(3rem, 7vw, 6rem);
-  font-style: italic;
-  font-weight: 400;
-  color: transparent;
-  background: linear-gradient(135deg, #f7c948 0%, #fde68a 20%, #f7c948 40%, #eab308 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: text-shine 3s linear infinite;
-  margin-bottom: -10px;
+  color: var(--studio-gold);
+  font: italic clamp(2.4rem, 8vw, 8rem)/.96 var(--font-serif);
+  letter-spacing: -.055em;
 }
-
 .zipintro__text-line2 {
-  font-family: var(--font-head, 'Inter', sans-serif);
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: transparent;
-  background: linear-gradient(135deg, #e0e0e0 0%, #ffffff 50%, #e0e0e0 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  text-transform: uppercase;
+  font: 750 clamp(1.2rem, 4.6vw, 4.6rem)/1.05 var(--font-sans);
+  letter-spacing: -.07em;
+  color: var(--studio-paper);
 }
-
-.zipintro__strain-text {
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: #f7c948;
-  /* static glow — animating filter: drop-shadow here forced a GPU re-filter
-     twice per pulse cycle; the pulse now scales only (compositor-friendly) */
-  text-shadow: 0 0 18px rgba(247, 201, 72, 0.75), 0 0 40px rgba(247, 201, 72, 0.35);
-  animation: pulse-strain 0.5s infinite alternate;
-  text-transform: uppercase;
-}
-@keyframes pulse-strain {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.05); }
-}
-
 /* Left panel: Hero image display — two stacked portraits mirroring the
    portfolio hero card states; unzip progress drives the crossfade/pop. */
 .zipintro__hero-img {
   position: absolute;
   top: 50%;
-  left: clamp(1rem, 6vw, 5rem);
+  right: 57%;
+  border-radius: var(--r-card);
+  border: 1px solid var(--studio-rule);
   transform: translateY(-50%);
   width: min(31vw, 44svh, 300px);
   height: auto;
@@ -140,7 +82,7 @@
 /* calm portrait at rest — same muted grade as .hero-card__img */
 .zipintro__hero-img--calm {
   filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4))
-    contrast(0.85) brightness(0.72);
+    contrast(.98) brightness(.95);
 }
 /* surprise shot — pops in un-mirrored, slightly larger than calm via scale */
 .zipintro__hero-img--pop {
@@ -208,7 +150,9 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  animation: hint-fade 3s ease-in-out infinite;
+  bottom: max(5svh, 1.25rem);
+  width: max-content;
+  max-width: 95vw;
   pointer-events: none;
 }
 .zipintro__hint-text {
@@ -262,7 +206,7 @@
   inset: 0;
   background:
     repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 9px),
-    linear-gradient(90deg, #5b48bd 0 11px, transparent 11px 37px, #5b48bd 37px 48px);
+    linear-gradient(90deg, #60475d 0 11px, transparent 11px 37px, #60475d 37px 48px);
   border-radius: 6px;
   box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.5);
 }
@@ -316,7 +260,7 @@
   border-radius: 6px;
   background:
     repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0 2px, transparent 2px 9px),
-    linear-gradient(90deg, #6a56cf, #4a37a6);
+    linear-gradient(90deg, #776073, #44334b);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 /* steel inner edge where the teeth sit */
@@ -593,19 +537,32 @@
   100% { transform: translate(var(--bx, 0), var(--by, 0)) scale(0); opacity: 0; }
 }
 
-/* Narrow screens: shrink the intro copy so it clears the centre zipper
-   column instead of sliding underneath it. */
-@media (max-width: 900px) {
-  .zipintro__text-block {
-    right: clamp(0.75rem, 3vw, 2rem);
-  }
-  .zipintro__text-line1 {
-    font-size: clamp(1.9rem, 5.4vw, 3rem);
-  }
-  .zipintro__text-line2 {
-    font-size: clamp(1.35rem, 4vw, 2.1rem);
-  }
-  .zipintro__strain-text {
-    font-size: clamp(1.3rem, 4vw, 2.1rem);
-  }
+
+.zip-tab {
+  display: grid;
+  justify-items: center;
+  gap: .65rem;
+  padding: .65rem .5rem .8rem;
+  margin-top: 3px;
+  border-radius: .55rem .55rem .9rem .9rem;
+  border: 1px solid #e0bb77;
+  background: linear-gradient(115deg, #91632d, #f0d6a2 36%, #cfa970 60%, #976b3d);
+  box-shadow: inset 0 1px 2px #fff8dc, 0 5px 12px #110e19b3;
+  color: #34251b;
+  font: 700 .67rem/1 var(--font-mono);
+  letter-spacing: .08em;
+  transform: rotate(-5deg);
+  transform-origin: top;
+}
+.zip-tab i {
+  width: 13px;
+  height: 21px;
+  border-radius: 5px;
+  background: var(--studio-ink);
+  box-shadow: inset 0 -1px 0 #ffeab6;
+}
+.zip-pull:active .zip-tab { transform: rotate(0); }
+.zipintro--static {
+  background: linear-gradient(90deg, #110e1960, #110e1988),
+    var(--studio-ink) url('/images/studio-folds.webp') center / cover;
 }

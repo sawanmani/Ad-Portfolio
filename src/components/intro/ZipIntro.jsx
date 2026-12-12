@@ -8,12 +8,10 @@ import {
   useMotionTemplate,
   useReducedMotion,
 } from 'motion/react';
-import ZipCharacter from './ZipCharacter.jsx';
 import ZipTeeth from './ZipTeeth.jsx';
-import ZipSparkles from './ZipSparkles.jsx';
 import ZipProgress from './ZipProgress.jsx';
 import ZipBurst from './ZipBurst.jsx';
-import { grunt, zipTick, tada } from './zipSound.js';
+import { zipTick, tada } from './zipSound.js';
 import { heroImage } from '../../data/content.js';
 
 const MAX_HALF = 24;
@@ -39,7 +37,6 @@ export default function ZipIntro({ onDone }) {
   const teethTop = useTransform(p, (v) => `${v * 100}%`);
   const teethH = useTransform(p, (v) => `${100 - v * 100}%`);
   const sliderTop = useTransform(p, (v) => `${v * 100}%`);
-  const hintTop = useTransform(p, (v) => `calc(${v * 100}% + 220px)`);
 
   // Hero portrait — same character as the portfolio hero card (calm shot at
   // rest, surprise shot pops in un-mirrored), but driven by unzip progress
@@ -102,10 +99,16 @@ export default function ZipIntro({ onDone }) {
   };
 
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') finish(); };
+    const body = document.body;
+    const originalOverflow = body.style.overflow;
+    body.style.overflow = 'hidden';
+    const onKey = (e) => { if (e.key === 'Escape') onDone(); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
+    return () => {
+      body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [onDone]);
 
   // Drag handling
   const drag = useRef(null);
@@ -114,7 +117,6 @@ export default function ZipIntro({ onDone }) {
     drag.current = { startY: e.clientY, startP: pv.get(), moved: 0 };
     setStraining(true);
     setInteracting(true);
-    grunt();
   };
   const onMove = (e) => {
     if (!drag.current) return;
@@ -142,7 +144,7 @@ export default function ZipIntro({ onDone }) {
   if (reduced) {
     return (
       <div className="zipintro zipintro--static">
-        <button className="btn btn--primary" onClick={onDone}>
+        <button autoFocus className="btn btn--primary" onClick={onDone}>
           Enter portfolio
         </button>
       </div>
@@ -158,7 +160,6 @@ export default function ZipIntro({ onDone }) {
       aria-label="Intro — unzip to enter"
     >
       <div className="zipintro__light-leak" aria-hidden="true" />
-      <ZipSparkles />
       <ZipBurst active={bursting} />
       <div className={`zipintro__flash${flashing ? ' is-active' : ''}`} aria-hidden="true" />
 
@@ -183,11 +184,11 @@ export default function ZipIntro({ onDone }) {
       <motion.div className="zipintro__panel zipintro__panel--r" style={{ clipPath: rightClip }}>
         <div className="zipintro__text-block">
           {straining ? (
-             <span className="zipintro__strain-text">UNLEASHING...</span>
+             <span className="zipintro__text-line1">Opening…</span>
           ) : (
              <>
-               <span className="zipintro__text-line1">Welcome</span>
-               <span className="zipintro__text-line2">TO MY TERRITORY</span>
+               <span className="zipintro__text-line2">Adarsh Mani</span>
+               <span className="zipintro__text-line1">Tripathi.</span>
              </>
           )}
         </div>
@@ -206,10 +207,10 @@ export default function ZipIntro({ onDone }) {
 
       {/* Drag hint */}
       {!interacting && (
-        <motion.div className="zipintro__hint" style={{ top: hintTop }}>
-          <span className="zipintro__hint-text">Drag to unzip</span>
+        <div className="zipintro__hint">
+          <span className="zipintro__hint-text">Pull down or tap to open</span>
           <span className="zipintro__hint-arrow" aria-hidden="true" />
-        </motion.div>
+        </div>
       )}
 
       {/* Slider + character */}
@@ -218,14 +219,14 @@ export default function ZipIntro({ onDone }) {
         onPointerUp={onUp} onPointerCancel={onUp}
         role="button" tabIndex={0}
         aria-label="Unzip — drag down or press Enter"
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') finish(); }}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(); } }}
       >
         <ZipProgress progress={p} />
         <div className="zip-slider" aria-hidden="true" />
-        <ZipCharacter straining={straining} />
+        <span className="zip-tab" aria-hidden="true"><i />AMT</span>
       </motion.div>
 
-      <button className="zipintro__skip" onClick={finish}>
+      <button className="zipintro__skip" onClick={onDone}>
         Skip <span className="zipintro__skip-key">Esc</span>
       </button>
     </motion.div>

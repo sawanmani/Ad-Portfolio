@@ -14,7 +14,13 @@
 .hero__h1 { font-size: clamp(4.4rem,8.35vw,8.1rem); line-height: .93; letter-spacing: -.075em; }
 .hero__h1 .accent { color: var(--studio-gold); letter-spacing: -.055em; }
 .hero__intro { color: var(--studio-paper); max-width: 43ch; }
-.hero__right { align-self: center; margin-top: 0; }
+.hero__right { align-self: start; margin-top: 0; }
+@media (min-width: 700px) and (min-height: 531px) {
+  .hero__right { padding-top: clamp(0px, 4svh, 36px); }
+}
+@media (min-width: 981px) {
+  .hero__h1 { font-size: clamp(4rem, min(7.9vw, 12svh), 7.8rem); }
+}
 .hero-card { outline: 1px solid color-mix(in srgb,var(--studio-sand) 50%,transparent); outline-offset: var(--sp-2); }
 .hero-card__img:not(.hero-card__img--hover) { filter: contrast(.98) brightness(.94); }
 .page .nav.glass { background: color-mix(in srgb,var(--studio-ink) 87%,transparent); }

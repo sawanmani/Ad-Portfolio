@@ -37,6 +37,18 @@ export const liveShowcase = {
       alt: 'TechBound Club Records homepage with the Hack-e-Awadh award card against a city skyline.'
     },
     {
+      name: 'Verdat', field: 'Software comparisons',
+      summary: 'Compare the pricing, trade-offs and sources behind software choices for small teams.',
+      url: 'https://verdat.tech/', image: '/images/live-verdat.webp',
+      alt: 'Verdat homepage with a software comparison search and a featured email marketing guide.'
+    },
+    {
+      name: 'CraftSurge Studio', field: 'Full-stack development',
+      summary: 'Explore custom websites and web apps, then use the build planner to scope a project with the studio.',
+      url: 'https://craftsurge-studio.vercel.app/', image: '/images/live-craftsurge.webp',
+      alt: 'CraftSurge Studio homepage with an interactive build preview and a project planner.'
+    },
+    {
       name: 'MissingWhisper', field: 'Accessible communication',
       summary: 'A conversation across Indian Sign Language and speech, with real-time signing and captions.',
       url: 'https://missingwhisper.vercel.app/', image: '/images/live-missingwhisper.webp',

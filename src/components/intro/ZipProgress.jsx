@@ -1,6 +1,6 @@
 // Animated SVG progress ring that wraps around the zip slider.
 // Fills as the user drags the zipper down (0→1).
-import { useTransform } from 'motion/react';
+import { motion, useTransform } from 'motion/react';
 
 // Rounded-rect perimeter for the ring (approx match the slider shape)
 const PERIM = 210; // stroke-dasharray total
@@ -23,12 +23,12 @@ export default function ZipProgress({ progress }) {
         rx="18" ry="18"
       />
       {/* Filled arc */}
-      <rect
+      <motion.rect
         className="zip-progress__fill"
         x="4" y="4" width="60" height="72"
         rx="18" ry="18"
         strokeDasharray={PERIM}
-        strokeDashoffset={offset.get !== undefined ? undefined : PERIM}
+        pathLength={PERIM}
         style={{ strokeDashoffset: offset }}
       />
     </svg>
