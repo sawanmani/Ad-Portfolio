@@ -1,0 +1,109 @@
+/* Two mirrored tapes use the same metal profile before and after separation. */
+.zip-track, .zip-track__closed, .zip-track__open {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.zip-track__closed { clip-path: inset(var(--travel) 0 0); }
+.zip-track__open { transform: translateY(calc(var(--travel) - 100%)); }
+.zip-tape {
+  --angle: atan2(var(--spread), 100dvh);
+  position: absolute;
+  width: calc(2.45 * var(--zip-unit));
+  height: 160vmax;
+  bottom: 0;
+  right: 50%;
+  transform-origin: bottom right;
+  background: var(--zip-weave), linear-gradient(90deg, var(--zip-ink), var(--zip-plum) 9%,
+    var(--zip-twill) 16%, var(--zip-ink) 43%, var(--zip-shadow) 48%);
+  box-shadow: -3px 0 5px var(--zip-shadow);
+}
+.zip-tape--r { transform: scaleX(-1); }
+.zip-track__open .zip-tape--l { transform: rotate(calc(-1 * var(--angle))); }
+.zip-track__open .zip-tape--r { transform: rotate(var(--angle)) scaleX(-1); }
+.zip-tape::before, .zip-tape::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.zip-tape::before {
+  left: 20%;
+  width: 1px;
+  background: repeating-linear-gradient(var(--zip-thread) 0 2px, var(--studio-sand) 2px 6px, transparent 6px 10px);
+  box-shadow: 1px 0 2px var(--zip-shadow);
+}
+.zip-tape::after {
+  right: -12%;
+  width: 64%;
+  background:
+    linear-gradient(90deg, var(--zip-bronze), transparent 16%, var(--glass-border) 24%,
+      transparent 38%, var(--zip-bronze) 62%, transparent 74%, var(--glass-strong) 85%, var(--zip-bronze)),
+    linear-gradient(var(--zip-glint), var(--zip-gilt) 16%, var(--zip-brass) 35%, var(--zip-bronze) 62%,
+      var(--zip-shadow) 74%) 0 0 / 100% var(--zip-unit);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' preserveAspectRatio='none'%3E%3Cpath d='M0 1Q0 0 2 0H10L12 2H14L15 0H18Q20 0 20 2V5Q20 7 18 7H15L14 5H12L10 10H1Q0 10 0 9Z'/%3E%3C/svg%3E") 0 0 / 100% var(--zip-unit) repeat-y;
+}
+.zip-tape--r::after { transform: translateY(calc(.5 * var(--zip-unit))); }
+.zip-pull {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, var(--travel));
+  width: clamp(78px, 12vw, 160px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+  touch-action: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.zip-pull:active { cursor: grabbing; }
+.zipintro .zip-pull:focus-visible { outline: none; }
+.zip-pull:focus-visible .zip-slider { outline: 2px solid var(--zip-cream); outline-offset: 3px; }
+.zip-slider {
+  width: calc(3.35 * var(--zip-unit));
+  aspect-ratio: .82;
+  margin-top: -4px;
+  border-radius: 20% 20% 38% 38%;
+  background: var(--zip-piping);
+  box-shadow: inset 0 0 0 1px var(--zip-glint), inset 0 0 0 3px var(--zip-bronze),
+    inset 0 0 0 4px var(--zip-gilt), 0 4px 6px var(--zip-shadow);
+  position: relative;
+}
+.zip-slider::before, .zip-slider::after {
+  content: '';
+  position: absolute;
+  border-radius: 35%;
+}
+.zip-slider::before {
+  inset: 22% 30% -8%;
+  background: linear-gradient(90deg, var(--zip-bronze), var(--zip-glint) 26%, var(--zip-brass) 72%, var(--zip-bronze));
+  box-shadow: 0 1px 3px var(--zip-shadow);
+}
+.zip-slider::after {
+  inset: 62% 37% -4%;
+  background: var(--zip-ink);
+  box-shadow: inset 0 2px 2px var(--zip-shadow), 0 1px var(--zip-glint);
+}
+.zip-avatar {
+  width: min(44vw, 25svh, 270px);
+  aspect-ratio: 1;
+  margin-top: calc(-.53 * var(--zip-unit));
+  background: url('/images/amt-zip-poses.webp') left top / 200% 100% no-repeat;
+  transform-origin: 50% 0;
+  filter: drop-shadow(1px 5px 3px var(--zip-shadow));
+  pointer-events: none;
+}
+.zip-avatar[data-pose="pull"] { background-position: right top; }
+.zip-track { transition: opacity .23s; }
+.is-open .zip-track { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .zip-avatar { animation: zip-swing 2.6s ease-in-out infinite alternate; }
+  .zip-avatar[data-pose="pull"] { animation: zip-tug .2s ease-in-out infinite alternate; }
+}
+@keyframes zip-swing { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes zip-tug { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@media (max-height: 500px) {
+  .zip-slider { width: 28px; }
+}

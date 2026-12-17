@@ -17,6 +17,16 @@ export const profile = {
   secondaryCta: { label: 'Explore live sites', href: '#websites' },
 };
 
+export const zipCover = {
+  title: 'Portfolio cover',
+  mark: 'AMT',
+  pull: 'Unzip to enter. Drag down, tap or press Enter.',
+  hint: 'Pull down or tap to open',
+  enter: 'Enter portfolio',
+  skip: 'Skip',
+  key: 'Esc',
+};
+
 export const nav = [
   { label: 'Live sites', href: '#websites' },
   { label: 'About', href: '#about' },

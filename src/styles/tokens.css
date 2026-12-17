@@ -54,3 +54,32 @@
   --studio-gold: #f2cc78;
   --nav-h: 64px;
 }
+
+/* Keep the italic signature inside its panel while the web font loads. */
+@font-face {
+  font-family: 'Cover Serif';
+  src: local('Georgia Italic'), local('Times New Roman Italic');
+  font-style: italic;
+  size-adjust: 86%;
+}
+
+/* Woven portfolio cover */
+.zipintro {
+  --font-serif: 'Instrument Serif', 'Cover Serif', serif;
+  --zip-ink: #160d1b;
+  --zip-shadow: #060309;
+  --zip-thread: #965d8b;
+  --zip-twill: #3b1c39;
+  --zip-plum: #61375a;
+  --zip-gilt: #ffe2a2;
+  --zip-cream: #fff2da;
+  --zip-brass: #c6914c;
+  --zip-bronze: #795028;
+  --zip-glint: #fff6d6;
+  --zip-piping: linear-gradient(120deg, var(--zip-bronze), var(--zip-glint) 22%,
+    var(--zip-brass) 43%, var(--zip-bronze) 62%, var(--zip-gilt) 80%, var(--zip-brass));
+  --zip-weave: repeating-linear-gradient(125deg, var(--glass) 0 1px, transparent 1px 3px);
+  --zip-pad: clamp(var(--sp-4), 3.3vw, var(--sp-8));
+  --zip-unit: clamp(9px, 1.12vw, 17px);
+  --zip-gap: clamp(var(--sp-3), 3svh, var(--sp-6));
+}

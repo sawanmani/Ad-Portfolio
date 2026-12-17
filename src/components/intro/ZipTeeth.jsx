@@ -1,18 +1,15 @@
-// A vertical run of interlocking metal teeth for the closed zipper.
-// Alternate teeth anchor left / right so their rounded ends mesh at the seam.
-// Each tooth gets a staggered shimmer animation via --i custom property.
-const TEETH = 150;
-
+// Closed teeth stay anchored to the fabric. The two open tapes meet at the pull.
 export default function ZipTeeth() {
   return (
-    <div className="zip-teeth-inner">
-      {Array.from({ length: TEETH }).map((_, i) => (
-        <span
-          key={i}
-          className={`zip-tooth ${i % 2 ? 'zip-tooth--r' : 'zip-tooth--l'}`}
-          style={{ '--i': i }}
-        />
-      ))}
+    <div className="zip-track" aria-hidden="true">
+      <div className="zip-track__closed">
+        <span className="zip-tape zip-tape--l" />
+        <span className="zip-tape zip-tape--r" />
+      </div>
+      <div className="zip-track__open">
+        <span className="zip-tape zip-tape--l" />
+        <span className="zip-tape zip-tape--r" />
+      </div>
     </div>
   );
 }
