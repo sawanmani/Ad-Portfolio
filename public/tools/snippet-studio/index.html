@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Preview search results and social cards on mobile or desktop. Write a page title and description, then export the HTML for your website for free.">
+<title>Snippet Studio · Free SEO preview and HTML generator</title>
+<link rel="canonical" href="https://www.adarshmtripathi.xyz/tools/snippet-studio/">
+<meta property="og:title" content="Snippet Studio · Write a better search preview">
+<meta property="og:description" content="Try your page title and description on two screen sizes. Export the tags for your website.">
+<meta property="og:url" content="https://www.adarshmtripathi.xyz/tools/snippet-studio/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.adarshmtripathi.xyz/tools/snippet-studio/preview.png">
+<link rel="stylesheet" href="./src/styles/tokens.css">
+<script defer src="./src/data/content.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><a id="brand"><i aria-hidden="true">✳</i> <b id="studio"></b></a><a id="work"></a></header>
+<main>
+<div class="intro"><div><div class="tag">FREE TOOL &nbsp; / &nbsp; TECHNICAL SEO</div>
+<h1>Snippet <em>Studio</em></h1></div><p>Write your search result. Check the fit on two screens, then take the HTML with you.</p></div>
+<div class="grid">
+<section class="edit">
+<div class="bar"><h2>01 &nbsp; Page details</h2><button id="reset">Clear</button></div>
+<label for="sample">Try an example</label>
+<select id="sample"><option value="">Your own page</option></select>
+<label for="url">Preferred page URL</label>
+<input id="url" type="url" placeholder="https://example.com/services" maxlength="1000" autocomplete="off">
+<label for="title">Page title <span id="tc"></span></label>
+<input id="title" maxlength="300" placeholder="What do you offer and where?">
+<label for="desc">Description <span id="dc"></span></label>
+<textarea id="desc" rows="4" maxlength="650" placeholder="Tell visitors what they can do on this page."></textarea>
+<label for="image">Social image URL <span>Optional</span></label>
+<input id="image" type="url" maxlength="1000" placeholder="https://example.com/cover.jpg" autocomplete="off">
+<p class="small">Your text stays in this tab. This tool never fetches the URLs you enter. The social image is shown as a placeholder.</p>
+</section>
+<section class="result">
+<div class="bar"><h2>02 &nbsp; Preview</h2><div class="switch"><button id="mobile" aria-pressed="true">Mobile</button><button id="desktop" aria-pressed="false">Desktop</button></div></div>
+<div class="stage" id="stage">
+<article class="search">
+<div class="site"><i aria-hidden="true">◎</i><div><b id="host"></b><small id="crumb"></small></div></div>
+<div id="headline"></div><div id="snippet"></div>
+</article>
+<article class="social"><div class="art" aria-hidden="true">✳</div><div><small id="domain"></small><b id="socialTitle"></b></div></article>
+</div>
+<p class="small">Illustrative previews. Actual titles, snippets and line breaks can vary by platform and search query.</p>
+<h2>03 &nbsp; Export</h2>
+<p id="tip" role="status"></p>
+<div class="actions"><button id="copy">Copy HTML</button><button id="save">Download .txt</button></div>
+<details><summary>Inspect HTML</summary><pre id="code"></pre><p>Replace matching tags in the page head. Check the preferred address and image before deployment.</p></details>
+</section></div>
+<footer><div><h2>Need help shipping it?</h2><p id="offer"></p></div><a id="contact"></a></footer>
+</main></body></html>
