@@ -8,6 +8,7 @@
 .garden.open .fp-door { transform: skewY(-18deg) scaleX(.24); }
 .garden.open .fp-door:hover { cursor: default; }
 prototype-showcase.container { display:block; }
+#prototypes .fp-offer {display:inline-block;margin-top:var(--sp-4);color:var(--studio-ink);text-decoration:underline;text-underline-offset:var(--sp-1);font-weight:600}
 #prototypes { scroll-margin-top:var(--nav-h); }
 #prototypes .live-screen { border-radius:var(--r-card); }
 #prototypes .live-chooser { gap:var(--sp-2); }

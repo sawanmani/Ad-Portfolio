@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      input: ['index.html', 'prototypes/fence-planner/index.html'],
+      input: ['index.html', 'prototypes/fence-planner/index.html', 'products/fence-planner/index.html'],
     },
   },
 });

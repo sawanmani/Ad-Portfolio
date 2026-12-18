@@ -365,3 +365,22 @@ export const fence = {
       where + '?' + help + (notes ? '\n\n' + notes : '');
   },
 };
+
+export const kit = {
+  url: '/products/fence-planner/', short: 'Get the editable website kit',
+  studio: 'CraftSurge Studio', home: 'https://craftsurge-studio.vercel.app/', back: 'Prototypes',
+  category: 'Fence Planner Kit', title: 'Let homeowners', em: 'see it first.',
+  intro: 'Give visitors a way to visualize a fence and send you a useful quote request, even if they haven’t measured their yard yet.',
+  inr: '₹2,499', or: 'or', usd: 'US$35', terms: 'One-time purchase for one business.',
+  cta: 'Enquire by email', demo: 'Try the planner', email: 'craftsurge1@gmail.com',
+  process: 'Opens an email draft. Confirm payment and delivery directly with',
+  business: 'Preview your business name', example: 'Your Fence Company',
+  subject: 'Fence Planner Kit enquiry',
+  body: 'Hi CraftSurge, I’m interested in the Fence Planner Kit for one business. Please confirm the price, payment options and delivery details.',
+  steps: [
+    ['Set your brand', 'Open the included editor, choose from four colour themes and add your public quote inbox. No coding needed.'],
+    ['Publish one file', 'Download the editable HTML page and upload it to your website. The illustrations and controls are built in.'],
+    ['Receive better briefs', 'Visitors choose a style, finish, length and gates. They can edit the request, then send it through their own email app.'],
+  ],
+  bounds: 'The ZIP includes an offline editor and setup guide. Hosting, installation and CRM integration are separate. This is a visual planning tool. Your team sets the final quote.',
+};

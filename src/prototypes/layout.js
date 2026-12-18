@@ -1,4 +1,4 @@
-import { fence as c, profile } from '../data/content.js';
+import { fence as c, profile, kit } from '../data/content.js';
 import { garden, icon } from './garden.js';
 
 const button=(id,text,extra='')=>`<button type="button" id="${id}" ${extra}>${text}</button>`;
@@ -52,4 +52,4 @@ export const layout = `
     </section>
   </div>
 </main>
-<footer><span>${c.privacy}</span><a href="${c.back}">${c.backText}</a></footer>`;
+<footer><span>${c.privacy}</span><a href="${kit.url}">${kit.short}</a><a href="${c.back}">${c.backText}</a></footer>`;

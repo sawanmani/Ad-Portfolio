@@ -1,4 +1,4 @@
-import { fence as c } from '../data/content.js';
+import { fence as c, kit } from '../data/content.js';
 import { garden, paint } from './garden.js';
 import './garden.css';
 
@@ -18,13 +18,14 @@ class PrototypeShowcase extends HTMLElement {
           <span class="live-field">${c.field}</span>
           <h3>${c.name}</h3><p>${c.story}</p>
           <a class="live-visit">${c.launch}</a>
+          <a class="fp-offer" href="${kit.url}">${kit.short}</a>
         </div>
       </div>`;
     const choices = [...this.querySelectorAll('button')];
     const select = i => {
       paint(this.querySelector('.garden'), i, 0, 1, false);
       choices.forEach((btn,j) => btn.setAttribute('aria-pressed',i===j));
-      this.querySelectorAll('a').forEach(link=>link.href=c.href+(i?'?style='+i:''));
+      this.querySelectorAll('.live-screen, .live-visit').forEach(link=>link.href=c.href+(i?'?style='+i:''));
     };
     choices.forEach((btn,i)=>btn.onclick=()=>select(i));
     select(0);
