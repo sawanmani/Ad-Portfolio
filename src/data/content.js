@@ -29,6 +29,7 @@ export const zipCover = {
 
 export const nav = [
   { label: 'Live sites', href: '#websites' },
+  { label: 'Prototypes', href: '#prototypes' },
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
@@ -327,4 +328,40 @@ export const credentialsLink = {
 export const footer = {
   note: 'Designed & built by Adarsh Mani Tripathi — 2026.',
   backToTop: 'Back to top ↑',
+};
+
+export const fence = {
+  title: 'Working', accent: 'prototypes.', nav: 'Prototypes', id: 'prototypes',
+  href: '/prototypes/fence-planner/', back: '/#prototypes', backText: 'All prototypes',
+  name: 'Fence Planner', field: 'Home services · Interactive demo',
+  story: 'A homeowner can picture a new fence and ask for a quote, even before measuring the yard. Try a style here or open the full planner.',
+  launch: 'Open fence planner', intro: 'Preview a vinyl fence and prepare a message for your installer.',
+  styles: ['Privacy', 'Semi-privacy', 'Picket', 'Ranch'],
+  finishes: ['Porcelain', 'Sandstone', 'Cedar', 'Graphite'],
+  style: 'Fence style', finish: 'Colour', length: 'Approximate length', unknown: 'I’m not sure',
+  gates: 'Gates', more: 'Add a gate', less: 'Remove a gate', ft: 'ft',
+  location: 'Town or city', optional: 'optional', townHint: 'e.g. Niagara Falls',
+  error: 'Enter 1 to 99,999 feet or select “I’m not sure”.',
+  reset: 'Reset', day: 'Daylight', evening: 'Sunset', view: 'Change lighting', preview: 'Live preview',
+  open: 'Open gates', close: 'Close gates', gatesNote: 'The illustration shows up to three gates.',
+  summary: 'Your quote request', notes: 'Extra details', notesHint: 'e.g. Please include removal of my old fence.',
+  edit: 'Edit message', done: 'Done', copy: 'Copy message', save: 'Save text', share: 'Copy design link',
+  privacy: 'Demo only. No request is sent. Shared links include design choices only.',
+  confirmReset: 'Reset the design and clear your edits?', update: 'Use new choices and replace your edited message?',
+  invalid: 'Check the length to complete your request.', empty: 'Enter a message first.',
+  copied: 'Message copied. Paste it into an email or enquiry form.',
+  shared: 'Design link copied. Town, notes and message edits stay private.',
+  select: 'Copy the selected text on your device.', downloaded: 'Your text file is ready.',
+  edited: 'Custom message', request: 'View request', file: 'fence-request.txt',
+  lengthUnknown: 'Length unknown', unit: n => n === 1 ? 'foot' : 'feet',
+  gateCount: n => n + (n === 1 ? ' gate' : ' gates'),
+  illustration: (style, finish) => 'Illustration of a ' + finish.toLowerCase() + ' ' + style.toLowerCase() + ' fence in a garden',
+  message: (type, finish, length, gates, town, notes) => {
+    const size = length === null ? '' : 'about ' + length + ' ' + fence.unit(length) + ' of ';
+    const where = town ? ' in ' + town : '';
+    const help = length === null ? ' I’d like help measuring the fence line.' : '';
+    return 'Hi, could I get a quote for ' + size + finish.toLowerCase() + ' vinyl ' +
+      type.toLowerCase() + ' fencing with ' + (gates ? fence.gateCount(gates) : 'no gates') +
+      where + '?' + help + (notes ? '\n\n' + notes : '');
+  },
 };

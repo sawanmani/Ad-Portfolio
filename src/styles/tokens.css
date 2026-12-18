@@ -83,3 +83,18 @@
   --zip-unit: clamp(9px, 1.12vw, 17px);
   --zip-gap: clamp(var(--sp-3), 3svh, var(--sp-6));
 }
+
+/* Garden illustration and quote planner */
+:root {
+  --fp-paper: #f6f7f0; --fp-white: #fff; --fp-ink: #133e34; --fp-muted: #4e675e;
+  --fp-rule: #ccd7cf; --fp-wash: #e4efe2; --fp-lime: #ddf599; --fp-error: #a02d22;
+  --fp-leaf: #235946; --fp-green: #387b5d; --fp-lawn: #92b66a; --fp-shade: #112f2b;
+  --fp-bark: #6c4b36; --fp-bloom: #ffc975; --fp-cloud: #fff9e4; --fp-path: #e7d5ac;
+  --fp-roof: #445865; --fp-window: #89bbbf; --fp-sea: #6ba4a5;
+  --fp-sky: #93d1df; --fp-sun: #fff4bc; --fp-horizon: #ffedbc; --fp-mist: #83b6af;
+  --fp-dusk: #8675ab; --fp-rose: #ffa078; --fp-berry: #965979;
+  --fp-tone0: #fffdf4; --fp-tone1: #ddc49e; --fp-tone2: #b87549; --fp-tone3: #48555d;
+  --fp-depth: 0 14px 42px rgb(25 57 44 / 8%);
+  --fp-gap: clamp(var(--sp-4), 2vw, var(--sp-6));
+  --fp-title: Georgia, var(--font-serif);
+}

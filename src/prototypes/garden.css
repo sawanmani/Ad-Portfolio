@@ -1,0 +1,42 @@
+.garden {
+  --sky: var(--fp-sky); --horizon: var(--fp-horizon); --mist: var(--fp-mist);
+  display:block; width:100%; height:auto; overflow:hidden;
+}
+.garden.evening { --sky:var(--fp-dusk); --horizon:var(--fp-rose); --mist:var(--fp-berry); }
+.garden.evening .sun { transform: translate(-44px,56px); }
+.garden .fp-door { transform-origin: 0 310px; }
+.garden.open .fp-door { transform: skewY(-18deg) scaleX(.24); }
+.garden.open .fp-door:hover { cursor: default; }
+prototype-showcase.container { display:block; }
+#prototypes { scroll-margin-top:var(--nav-h); }
+#prototypes .live-screen { border-radius:var(--r-card); }
+#prototypes .live-chooser { gap:var(--sp-2); }
+#prototypes .live-chooser button { padding:var(--sp-2) var(--sp-3); }
+.proto-demo { min-width:0; }
+@media(min-width:761px) and (max-width:990px) {
+  .page .nav__link { padding:var(--sp-2); font-size:.84rem; white-space:nowrap; }
+  .page .nav {gap:var(--sp-1); padding-inline:var(--sp-3);}
+  .page .nav__cta {padding:var(--sp-3); white-space:nowrap;}
+  .page .nav__brand {font-size:1rem;}
+  .page .nav__links {gap:0;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .garden .sun,.garden .fp-door {transition:transform .65s var(--ease-out);}
+  .garden .clouds {animation:cloud-travel 22s ease-in-out infinite alternate;}
+  @keyframes cloud-travel {to {transform:translateX(42px);}}
+  #prototypes .garden {transition:transform .45s var(--ease-out);}
+  #prototypes .live-screen:hover .garden {transform:scale(1.03);}
+}
+#prototypes .live-chooser button {
+  color:var(--studio-ink);border-color:var(--studio-rule);
+  justify-content:center;font-size:.9rem;
+}
+#prototypes .live-chooser button:hover {background:var(--fp-white)}
+#prototypes .live-chooser button[aria-pressed=true] {
+  color:var(--studio-paper);background:var(--studio-ink);border-color:var(--studio-ink);
+}
+#prototypes .live-chooser button:focus-visible {outline:3px solid var(--studio-plum)}
+@media(max-width:530px) {
+  #prototypes .live-chooser {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #prototypes .live-chooser button {padding-inline:var(--sp-1)}
+}

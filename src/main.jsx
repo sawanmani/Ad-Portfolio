@@ -13,6 +13,7 @@ import './styles/responsive.css';
 import './styles/studio.css';
 import './styles/scroll-depth.css';
 import './styles/panel-stage.css';
+import './prototypes/showcase.js';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

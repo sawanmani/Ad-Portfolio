@@ -51,6 +51,9 @@ export default function App() {
         <section className="section site-showcase" id="websites" aria-labelledby="live-sites-title">
           <live-sites-showcase class="container"></live-sites-showcase>
         </section>
+        <section className="section" id="prototypes" aria-labelledby="proto-title">
+          <prototype-showcase class="container"></prototype-showcase>
+        </section>
         <About />
         <Projects />
         <Skills />
