@@ -64,3 +64,7 @@ el('save').onclick=()=>{
 };
 window.addEventListener('resize',update);
 preset('0');
+
+set('batchCopy',batchOffer.copy); set('batchPrice',batchOffer.price);
+set('requestBatch',batchOffer.action); set('batchNote',batchOffer.note);
+el('requestBatch').href=batchOffer.contact;
