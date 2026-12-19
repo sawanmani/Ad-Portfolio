@@ -1,0 +1,18 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><title>Repair menu — Spoke Works</title><link rel=stylesheet href="../style.css">
+<header><a href="../">◉ SPOKE WORKS</a><a href="../">← Home</a></header>
+<main><article><small>02 / REPAIR MENU</small><h1>Pick your<br>repairs.</h1><p>Choose the work you need. A tune-up includes brake and gear adjustments, so you only pay for those once.</p><p>Labor only. Parts and tax are extra. This demo does not book a service.</p></article>
+<aside><small>LABOR ESTIMATOR / USD</small><form>
+<label><input type=checkbox value=20>Flat repair <span>$20</span></label>
+<label><input type=checkbox value=30>Brake adjustment <span>$30</span></label>
+<label><input type=checkbox value=35>Gear adjustment <span>$35</span></label>
+<label><input type=checkbox value=85>Full tune-up <span>$85</span></label></form>
+<output aria-live=polite>$0</output><p id=note>Choose a service to get started.</p><button type=button>Clear estimate</button></aside></main>
+<footer>Independent portfolio concept by Adarsh Mani Tripathi · Fictional shop and sample pricing</footer>
+<script>
+const f=document.querySelector('form'),items=[...f.querySelectorAll('input')];
+function calc(){const full=items[3].checked;for(const i of [1,2])items[i].disabled=full;
+const total=items.reduce((v,x)=>v+(x.checked&&!x.disabled?Number(x.value):0),0);
+document.querySelector('output').textContent='$'+total;
+document.querySelector('#note').textContent=full?'Brake and gear work included in tune-up.':total?'Estimated labor before parts and tax.':'Choose a service to get started.'}
+f.onchange=calc;document.querySelector('button').onclick=()=>{f.reset();calc()};calc()
+</script></html>
