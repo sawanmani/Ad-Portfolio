@@ -1,0 +1,70 @@
+{
+  "name": "FlowProof | Local review demo",
+  "nodes": [
+    {
+      "name": "Manual start",
+      "id": "a03958ff-f12f-4ced-8650-7f7d9705cd21",
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Sample input",
+      "id": "bd2300fd-0831-4fc2-bd4f-cc1173121825",
+      "position": [
+        260,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{json:{payload:{\"nodes\":[{\"name\":\"Intake\",\"type\":\"n8n-nodes-base.manualTrigger\"},{\"name\":\"Lookup\",\"type\":\"n8n-nodes-base.httpRequest\",\"parameters\":{\"url\":\"https://example.com\"},\"credentials\":{\"httpHeaderAuth\":{\"id\":\"demo\"}}},{\"name\":\"Transform\",\"type\":\"n8n-nodes-base.code\"}],\"connections\":{\"Intake\":{\"main\":[[{\"node\":\"Lookup\"}]]},\"Lookup\":{\"main\":[[{\"node\":\"Missing\"}]]}}},minimum:500}}];"
+      }
+    },
+    {
+      "name": "FlowProof",
+      "id": "11978568-fcb9-4eb8-9b8b-9cce5ccaad87",
+      "position": [
+        520,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const input=$input.first().json;return [{json:(function flow(data){\n const w=data,n=w?.nodes,c=w?.connections\n if(!Array.isArray(n)||!n.length||!c||typeof c!=='object'||Array.isArray(c)||n.length>2000)throw Error('Use a single n8n export with 1–2,000 nodes and a connections object.')\n const names=new Set(),links=new Map(),roots=[],findings=[]\n function flag(a,b,d){findings.push([a,b,d])}\n for(const x of n){\n  if(!x||typeof x.name!=='string'||!x.name.trim()||typeof x.type!=='string'||!x.type)throw Error('Each node needs a name and type.')\n  if(names.has(x.name))throw Error('Duplicate node name. Rename duplicates in the editor first.')\n  names.add(x.name);links.set(x.name,[])\n  if(x.disabled)flag('Review',x.name,'Disabled node. Confirm intended bypass.')\n  if(/trigger|\\.webhook$|\\.start$/i.test(x.type)&&!x.disabled)roots.push(x.name)\n  if(x.credentials&&Object.keys(x.credentials).length)flag('Setup',x.name,'Reconnect '+Object.keys(x.credentials).join(', ')+' in your workspace.')\n  if(/\\.code$|\\.function(Item)?$|executeCommand|ssh$/i.test(x.type))flag('Review',x.name,'Inspect executable logic before testing.')\n  if(/httpRequest|sendEmail|gmail|slack|twilio/i.test(x.type))flag('Review',x.name,'Check destination and use a sandbox before live actions.')\n  let s=JSON.stringify(x.parameters||{})\n  if(/YOUR[_ -](API|TOKEN|KEY|URL|ID)|REPLACE_ME|example\\.com|<INSERT/i.test(s))flag('Setup',x.name,'Replace example values in parameters.')\n  if(/\"(apiKey|password|token|authorization|secret)\"\\s*:\\s*\"[^\"=]{4,}|bearer [\\w.-]{8,}/i.test(s))flag('Risk',x.name,'Possible inline secret. Inspect locally and move to credentials.')\n }\n if(!roots.length)flag('Setup','Workflow','No recognized active trigger. Check custom triggers.')\n for(const [a,groups] of Object.entries(c)){\n  if(!names.has(a))flag('Broken','Workflow','A connection starts at an unknown node.')\n  if(!groups||typeof groups!=='object'||Array.isArray(groups))throw Error('Invalid connection group.')\n  for(const [kind,ports] of Object.entries(groups)){\n   if(!Array.isArray(ports))throw Error('Invalid connection ports.')\n   for(const port of ports){\n    if(port===null)continue\n    if(!Array.isArray(port))throw Error('Invalid output branch.')\n    for(const edge of port){\n     if(!names.has(edge?.node))flag('Broken',a,'Reconnect missing destination.')\n     else if(names.has(a)){let b=edge.node;if(kind.startsWith('ai_'))links.get(b).push(a);else links.get(a).push(b)}\n    }\n   }\n  }\n }\n const seen=new Set(roots);for(const p of seen)for(const v of links.get(p))seen.add(v)\n if(roots.length)for(const x of n)if(!seen.has(x.name)&&!x.type.endsWith('.stickyNote'))flag('Review',x.name,'No detected path from a trigger.')\n return {summary:[['Nodes',n.length],['Findings',findings.length],['Broken',findings.filter(x=>x[0]==='Broken').length]],rows:findings,columns:['Flag','Node','Next step']}\n})(input.payload,input.minimum ?? 500)}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual start": {
+      "main": [
+        [
+          {
+            "node": "Sample input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample input": {
+      "main": [
+        [
+          {
+            "node": "FlowProof",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

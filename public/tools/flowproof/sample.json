@@ -1,0 +1,44 @@
+{
+  "nodes": [
+    {
+      "name": "Intake",
+      "type": "n8n-nodes-base.manualTrigger"
+    },
+    {
+      "name": "Lookup",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "https://example.com"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "demo"
+        }
+      }
+    },
+    {
+      "name": "Transform",
+      "type": "n8n-nodes-base.code"
+    }
+  ],
+  "connections": {
+    "Intake": {
+      "main": [
+        [
+          {
+            "node": "Lookup"
+          }
+        ]
+      ]
+    },
+    "Lookup": {
+      "main": [
+        [
+          {
+            "node": "Missing"
+          }
+        ]
+      ]
+    }
+  }
+}

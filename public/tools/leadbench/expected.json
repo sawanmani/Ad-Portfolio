@@ -1,0 +1,60 @@
+{
+  "summary": [
+    [
+      "Priority",
+      1
+    ],
+    [
+      "Review",
+      2
+    ],
+    [
+      "Hold + duplicates",
+      2
+    ]
+  ],
+  "rows": [
+    [
+      "Priority",
+      "1",
+      "mia@example.org",
+      "Budget meets threshold.",
+      "Thanks for your store enquiry. Which product page or checkout step should we look at first?"
+    ],
+    [
+      "Review",
+      "2",
+      "sam@example.org",
+      "Below budget threshold.",
+      "Thanks for your SEO enquiry. Can you share one page and the search query you want it to match?"
+    ],
+    [
+      "Duplicate",
+      "3",
+      "mia@example.org",
+      "Compare with the earlier request.",
+      ""
+    ],
+    [
+      "Hold",
+      "4",
+      "kim@example.org",
+      "No explicit contact consent.",
+      ""
+    ],
+    [
+      "Review",
+      "5",
+      "alex@example.org",
+      "Budget missing or invalid.",
+      "Thanks for your website enquiry. Could you share a page and one example of the result you want?"
+    ]
+  ],
+  "columns": [
+    "Queue",
+    "Row",
+    "Contact",
+    "Reason",
+    "Draft for review"
+  ]
+}

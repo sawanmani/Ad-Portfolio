@@ -1,0 +1,53 @@
+{
+  "summary": [
+    [
+      "Nodes",
+      3
+    ],
+    [
+      "Findings",
+      6
+    ],
+    [
+      "Broken",
+      1
+    ]
+  ],
+  "rows": [
+    [
+      "Setup",
+      "Lookup",
+      "Reconnect httpHeaderAuth in your workspace."
+    ],
+    [
+      "Review",
+      "Lookup",
+      "Check destination and use a sandbox before live actions."
+    ],
+    [
+      "Setup",
+      "Lookup",
+      "Replace example values in parameters."
+    ],
+    [
+      "Review",
+      "Transform",
+      "Inspect executable logic before testing."
+    ],
+    [
+      "Broken",
+      "Lookup",
+      "Reconnect missing destination."
+    ],
+    [
+      "Review",
+      "Transform",
+      "No detected path from a trigger."
+    ]
+  ],
+  "columns": [
+    "Flag",
+    "Node",
+    "Next step"
+  ]
+}

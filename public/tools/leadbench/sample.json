@@ -1,0 +1,32 @@
+[
+  {
+    "email": "mia@example.org",
+    "request": "shopify checkout",
+    "budget": 900,
+    "consent": true
+  },
+  {
+    "email": "sam@example.org",
+    "request": "SEO audit",
+    "budget": 120,
+    "consent": true
+  },
+  {
+    "email": "MIA@example.org",
+    "request": "Store refresh",
+    "budget": 900,
+    "consent": true
+  },
+  {
+    "email": "kim@example.org",
+    "request": "dashboard",
+    "budget": 580,
+    "consent": false
+  },
+  {
+    "email": "alex@example.org",
+    "request": "website",
+    "budget": null,
+    "consent": true
+  }
+]

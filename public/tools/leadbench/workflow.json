@@ -1,0 +1,70 @@
+{
+  "name": "LeadBench | Local review demo",
+  "nodes": [
+    {
+      "name": "Manual start",
+      "id": "7d7b41b5-17b7-4677-af2a-efd4f6ba7f81",
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Sample input",
+      "id": "2b9a7766-0add-4f1c-8ba2-ff63e724e6cd",
+      "position": [
+        260,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{json:{payload:[{\"email\":\"mia@example.org\",\"request\":\"shopify checkout\",\"budget\":900,\"consent\":true},{\"email\":\"sam@example.org\",\"request\":\"SEO audit\",\"budget\":120,\"consent\":true},{\"email\":\"MIA@example.org\",\"request\":\"Store refresh\",\"budget\":900,\"consent\":true},{\"email\":\"kim@example.org\",\"request\":\"dashboard\",\"budget\":580,\"consent\":false},{\"email\":\"alex@example.org\",\"request\":\"website\",\"budget\":null,\"consent\":true}],minimum:500}}];"
+      }
+    },
+    {
+      "name": "LeadBench",
+      "id": "b8bca848-90df-4343-8f6f-c0304e3092a7",
+      "position": [
+        520,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const input=$input.first().json;return [{json:(function lead(data,min){\n if(!Array.isArray(data)||!data.length||data.length>5000)throw Error('Expected a JSON array of 1–5,000 leads.')\n if(!Number.isFinite(min)||min<0)throw Error('Enter a nonnegative budget threshold.')\n const seen=new Set(),rows=[]\n const str=x=>typeof x==='string'?x.trim():''\n for(const [i,l] of data.entries()){\n  if(!l||typeof l!=='object'||Array.isArray(l))throw Error('Row '+(i+1)+' must be an object.')\n  let email=str(l.email).toLowerCase(),msg=str(l.request),b=l.budget,valid=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)\n  let status='Review',why='Check scope and estimate manually.',draft=''\n  if(!valid){status='Hold';why='Check email format.'}\n  else if(l.consent!==true){status='Hold';why='No explicit contact consent.'}\n  else if(!msg){status='Hold';why='Request missing.'}\n  else if(seen.has(email)){status='Duplicate';why='Compare with the earlier request.'}\n  else {\n   seen.add(email)\n   if(typeof b!=='number'||!Number.isFinite(b)||b<0)why='Budget missing or invalid.'\n   else if(b>=min){status='Priority';why='Budget meets threshold.'}\n   else why='Below budget threshold.'\n   const topic=/shopify|store|checkout/i.test(msg)?'store':/search|seo|metadata/i.test(msg)?'SEO':/dashboard|report/i.test(msg)?'dashboard':'website'\n   draft='Thanks for your '+topic+' enquiry. '+({store:'Which product page or checkout step should we look at first?',SEO:'Can you share one page and the search query you want it to match?',dashboard:'Which decision should the first report help you make?',website:'Could you share a page and one example of the result you want?'})[topic]\n  }\n  rows.push([status,String(i+1),valid?email:'Invalid email',why,draft])\n }\n return {summary:['Priority','Review','Hold + duplicates'].map((s,i)=>[s,rows.filter(r=>i===2?['Hold','Duplicate'].includes(r[0]):r[0]===s).length]),rows,columns:['Queue','Row','Contact','Reason','Draft for review']}\n})(input.payload,input.minimum ?? 500)}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual start": {
+      "main": [
+        [
+          {
+            "node": "Sample input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample input": {
+      "main": [
+        [
+          {
+            "node": "LeadBench",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
